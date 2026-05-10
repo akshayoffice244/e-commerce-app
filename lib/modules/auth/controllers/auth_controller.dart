@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../core/network/api_client.dart';
+import '../../../routes/app_pages.dart';
 
 class AuthController extends GetxController {
   final ApiClient _apiClient = ApiClient();
@@ -30,7 +31,7 @@ class AuthController extends GetxController {
           print("access tokaen ${StorageProvider.getAccessToken()}");
           ApiResponseHelper.handleResponse(response.statusCode ?? 400, response.statusMessage ?? "Something went wrong!");
           await Future.delayed(Duration(seconds: 3));
-          Get.offNamed("/home");
+          Get.offNamed(Routes.HOME);
         }else{
           ApiResponseHelper.handleResponse(response.statusCode ?? 400, response.statusMessage ?? "Something went wrong!");
         }
